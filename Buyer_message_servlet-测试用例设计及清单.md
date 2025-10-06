@@ -1,9 +1,9 @@
-#Buyer_message_servlet 测试用例设计及清单
+# Buyer_message_servlet 测试用例设计及清单
 版本: 1.0 
 日期: 2025年10月6日 
 测试目标: 全面验证 Buyer_message_servlet 的功能、稳定性和异常处理能力，确保其行为与定义的测试场景一致。
 
-##1. 功能模块一：用户输入验证
+## 1. 功能模块一：用户输入验证
 测试目的: 验证 Servlet 是否能正确处理各种合法及非法的用户输入，并给出正确的反馈。此模块对应 invalid_buyer_data.csv 文件中的数据。
 
 用例 TC-VALID-001: 成功场景
@@ -38,7 +38,7 @@
 操作: 发起一个缺少任意必需参数的请求，例如请求中不包含 buyer_name 参数。
 预期结果: 验证失败，请求将被转发回 buyer_message.jsp 页面，并设置相应的错误提示。
 
-##2. 功能模块二：成功预订流程
+## 2. 功能模块二：成功预订流程
 测试目的: 验证在输入合法的情况下，Servlet 能否正确完成所有数据库操作，并转向成功页面。此模块对应 success_buyer_data.csv 文件中的数据。
 
 用例 TC-SUCCESS-001: 标准流程 - 预订成功
@@ -56,7 +56,7 @@
 操作: 提交合法参数后，在程序执行 getLatestWorkId 和 getWorkDetailsAndForward 两次数据库查询的间隙，模拟该 work_id 对应的商品记录从 Works 表中被删除。
 预期结果: getWorkDetailsAndForward 方法在查询商品详情时将找不到记录。此时，程序应优雅地处理此情况，将 work_name 设置为“商品信息未知”，work_price 设置为“N/A”，并依然转发到 booking_success.jsp 成功页面。
 
-##3. 功能模块三：异常处理
+## 3. 功能模块三：异常处理
 测试目的: 验证在发生各种预期内外的错误时，Servlet 是否能妥善处理并给出合理的反馈。此模块对应 exception_scenarios.csv 文件中的数据。
 
 用例 TC-EXCP-001: 系统中无商品

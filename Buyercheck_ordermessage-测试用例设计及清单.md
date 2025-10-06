@@ -60,7 +60,7 @@
 操作: 提交 action 为 "query"、order_id 为 "DD00006" 的请求。
 预期结果: 查询失败。request 中应设置 errorMessage 属性，内容包含“关联的商品信息不存在”。
 
-4. 功能模块四：订单取消 (handleCancel)
+## 4. 功能模块四：订单取消 (handleCancel)
 测试目的: 验证订单取消功能在各种场景下的处理逻辑是否正确。此模块对应 cancel_scenarios.csv 文件中的数据。
 
 用例 TC-CANCEL-001: 成功取消订单
